@@ -1,0 +1,25 @@
+\chapter{Tricks and Ideas}
+
+\section{Range Queries}
+\subsection{Tracking 2 conditions}
+Suppose that for $i$ from 1 to $N$ dp[i] is given by $\max(dp[j])$, $j \in [1,r_i]$ such
+that j also has to satisfy $f(j) > i$ where f is some function to be computed in $O(1)$.
+
+We can solve this in $O(N\log(N))$. We would like to just perform the query on $[1,r_i]$ for i
+from left to right, but what about the second condition? Just apply the updates lazily. Peform
+the update including dp[i] on the seg tree only after reaching $f(i) + 1$. There are $O(N)$ updates,
+each is done in $O(\log(N))$.
+
+\section{Graph Theory}
+\subsection{Induced Graph}
+Problems that are not explicitly graph based may actually be solved by considering
+some form of induced graph that represents the problem. Try to think in concrete terms
+of what would be the edges and nodes.
+
+Example on codeforces: \href{https://codeforces.com/contest/2245/problem/D2}{Link}
+
+A classical idea is when we need to find an ordering satisfying conditions such as $x < y$. considering
+the topological order of the induced graph can be helpful.
+
+Another typical example would be the 2-SAT problem. Notice that considering the opposite (negation) of the 
+elements as auxiliary vars might be a good idea.
